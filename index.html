@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Display</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        /* Main container for centering */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+
+        /* Logo wrapper for styling */
+        .logo-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            max-width: 90vw;
+            max-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Hover effect for interactive feel */
+        .logo-wrapper:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Logo image styling */
+        .logo {
+            max-width: 100%;
+            max-height: 400px;
+            width: auto;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        /* Responsive design for tablets */
+        @media (max-width: 768px) {
+            .logo-wrapper {
+                padding: 30px;
+                border-radius: 15px;
+            }
+            
+            .logo {
+                max-height: 300px;
+            }
+        }
+
+        /* Responsive design for mobile phones */
+        @media (max-width: 480px) {
+            .logo-container {
+                padding: 15px;
+            }
+            
+            .logo-wrapper {
+                padding: 20px;
+                border-radius: 10px;
+            }
+            
+            .logo {
+                max-height: 200px;
+            }
+        }
+
+        /* Alternative layout for very small screens */
+        @media (max-width: 320px) {
+            .logo-wrapper {
+                padding: 15px;
+            }
+            
+            .logo {
+                max-height: 150px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .logo-container {
+                background: white;
+                min-height: auto;
+            }
+            
+            .logo-wrapper {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            .logo-wrapper {
+                border: 2px solid #000;
+                box-shadow: none;
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            .logo-wrapper {
+                transition: none;
+            }
+            
+            .logo-wrapper:hover {
+                transform: none;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            .logo-container {
+                background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            }
+            
+            .logo-wrapper {
+                background: #333;
+                color: white;
+            }
+        }
+
+        /* Loading state (optional) */
+        .logo.loading {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .logo.loaded {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <div class="logo-wrapper">
+            <!-- Replace the src attribute with your actual logo URL -->
+            <img 
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'%3E%3Crect width='200' height='60' fill='%23f0f0f0' stroke='%23ddd' stroke-width='2' rx='8'/%3E%3Ctext x='100' y='35' text-anchor='middle' font-family='Arial, sans-serif' font-size='16' fill='%23666'%3EYour Logo Here%3C/text%3E%3C/svg%3E" 
+                alt="Company Logo" 
+                class="logo"
+                onload="this.classList.add('loaded')"
+                onerror="this.alt='Logo could not be loaded'"
+            >
+        </div>
+    </div>
+
+    <script>
+        // Optional: Add loading class initially
+        document.addEventListener('DOMContentLoaded', function() {
+            const logo = document.querySelector('.logo');
+            logo.classList.add('loading');
+            
+            // Remove loading class after image loads
+            logo.addEventListener('load', function() {
+                this.classList.remove('loading');
+                this.classList.add('loaded');
+            });
+        });
+
+        // Optional: Keyboard navigation support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                const logoWrapper = document.querySelector('.logo-wrapper');
+                if (document.activeElement === logoWrapper) {
+                    // Could trigger logo click action if needed
+                    console.log('Logo activated via keyboard');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

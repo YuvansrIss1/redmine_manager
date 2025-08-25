@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Display</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .logo-container {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            max-width: 100%;
+            height: auto;
+            max-height: 200px;
+            width: auto;
+            display: block;
+            margin: 0 auto;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-title {
+            margin-top: 30px;
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #333;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo-subtitle {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #666;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .logo-container {
+                padding: 40px 20px;
+                border-radius: 15px;
+            }
+
+            .logo-title {
+                font-size: 2rem;
+                letter-spacing: 1px;
+            }
+
+            .logo-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .logo {
+                max-height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .logo-container {
+                padding: 30px 15px;
+                border-radius: 10px;
+            }
+
+            .logo-title {
+                font-size: 1.5rem;
+            }
+
+            .logo {
+                max-height: 120px;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-container {
+            animation: fadeInUp 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <!-- Replace this SVG with your actual logo image -->
+        <svg class="logo" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            
+            <!-- Logo shape -->
+            <rect x="10" y="10" width="60" height="60" rx="15" fill="url(#logoGradient)"/>
+            
+            <!-- Logo text -->
+            <text x="90" y="35" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#333">
+                LOGO
+            </text>
+            <text x="90" y="55" font-family="Arial, sans-serif" font-size="12" fill="#666">
+                Your Company
+            </text>
+        </svg>
+
+        <!-- Optional company name below logo -->
+        <h1 class="logo-title">Your Company</h1>
+        <p class="logo-subtitle">Professional Excellence</p>
+    </div>
+</body>
+</html>
